@@ -23,3 +23,14 @@
 .save-illustration{display:block;width:100%;margin:0 0 12px;min-height:48px;background:var(--accent);border:1px solid var(--accent);color:#14171c;font-weight:750}
 .save-illustration:hover{filter:brightness(1.06)}.art-note{font-size:9px;text-align:center;padding:2px 0 4px;color:#a9b0ba}
 @media(max-width:420px){.week-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.week-chip{min-height:70px}}
+
+/* Inline warm-up and plate calculator */
+.warmup-dropdown{margin:10px 0 14px;border:1px solid #59634a;border-radius:12px;background:#191d23;overflow:hidden}
+.warmup-dropdown summary{cursor:pointer;list-style:none;padding:13px 15px;color:var(--accent);font-weight:750;min-height:48px;display:flex;align-items:center;justify-content:space-between}
+.warmup-dropdown summary::-webkit-details-marker{display:none}
+.warmup-dropdown summary::after{content:"＋";font-size:20px}
+.warmup-dropdown[open] summary::after{content:"−"}
+.warmup-content{padding:0 15px 12px;border-top:1px solid #343943}
+.warmup-content h3{margin:14px 0 8px}
+.warmup-content p{margin:7px 0}
+.warmup-content label{margin-top:12px}
