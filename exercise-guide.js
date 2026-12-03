@@ -45,20 +45,43 @@ function exerciseGuide(name) {
   return ["Controlled strength movement","Set a stable position; brace before each rep; use a controlled range without momentum."];
 }
 function exerciseVisual(name) {
-  let kind = /squat|split squat|leg press/i.test(name) ? "squat" :
+  const kind = /squat|split squat|leg press/i.test(name) ? "squat" :
     /deadlift|hip thrust|back extension/i.test(name) ? "hinge" :
     /bench|press|dip/i.test(name) ? "press" :
     /row|pull|chin|pulldown|face pull/i.test(name) ? "pull" :
     /curl|extension/i.test(name) ? "curl" : "core";
-  const poses = {
-    squat: [[54,30,76,48,55,78],[54,48,77,65,55,78]],
-    hinge: [[54,30,76,48,55,78],[70,48,90,58,55,78]],
-    press: [[54,45,77,48,55,78],[54,30,77,34,55,78]],
-    pull: [[54,30,76,48,55,78],[54,45,76,60,55,78]],
-    curl: [[54,30,76,48,55,78],[54,39,76,53,55,78]],
-    core: [[54,30,76,48,55,78],[62,40,82,56,55,78]]
-  };
-  const p=poses[kind];
-  const figure=(v)=>'<circle cx="'+v[0]+'" cy="'+(v[1]-10)+'" r="5" fill="#e5fc79"/><path d="M'+v[0]+' '+v[1]+' L'+v[2]+' '+v[3]+' L'+v[4]+' '+v[5]+' M'+v[2]+' '+v[3]+' L'+(v[2]-10)+' '+(v[3]+12)+' M'+v[4]+' '+v[5]+' L'+(v[4]-9)+' 91 M'+v[4]+' '+v[5]+' L'+(v[4]+9)+' 91" stroke="#f4f5f6" stroke-width="4" stroke-linecap="round" fill="none"/>';
-  return '<div class="exercise-art" role="img" aria-label="'+kind+' movement illustration"><svg viewBox="0 0 220 104" xmlns="http://www.w3.org/2000/svg"><path d="M8 92H212" stroke="#555e69" stroke-width="2"/><g transform="translate(0 0)">'+figure(p[0])+'</g><g transform="translate(110 0)">'+figure(p[1])+'</g><path d="M99 18h18m-5-5 5 5-5 5" stroke="#e5fc79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="102" fill="#a9b0ba" font-size="8" text-anchor="middle">START</text><text x="164" y="102" fill="#a9b0ba" font-size="8" text-anchor="middle">MOVE</text></svg></div>';
+  const focus = {
+    squat:"QUADRICEPS · GLUTES", hinge:"POSTERIOR CHAIN · GLUTES",
+    press:"PECTORALS · TRICEPS", pull:"BACK · BICEPS",
+    curl:"BICEPS · FOREARMS", core:"ABDOMINALS · OBLIQUES"
+  }[kind];
+  const active = {
+    squat:["thigh","glute"], hinge:["back","ham"], press:["chest","tri"],
+    pull:["back","bi"], curl:["bi","fore"], core:["abs","oblique"]
+  }[kind];
+  const muscle=(id,d)=>'<path class="muscle '+(active.includes(id)?'hot':'')+'" d="'+d+'"/>';
+  function figure(x,back=false) {
+    const torso = back
+      ? '<path class="body" d="M-15 -4 Q-22 0 -21 17 L-17 37 Q-13 44 -10 45 L-8 26 L0 31 L8 26 L10 45 Q14 43 17 37 L21 17 Q22 0 15 -4 Q8 -9 0 -8 Q-8 -9 -15 -4Z"/>'
+      : '<path class="body" d="M-15 -4 Q-22 0 -21 17 L-17 37 Q-13 44 -10 45 L-8 26 L0 31 L8 26 L10 45 Q14 43 17 37 L21 17 Q22 0 15 -4 Q8 -9 0 -8 Q-8 -9 -15 -4Z"/>';
+    const arms='<path class="limb" d="M-17 1 Q-25 4 -27 16 L-30 34 Q-30 39 -26 39 Q-23 39 -22 34 L-18 19 L-12 10Z M17 1 Q25 4 27 16 L30 34 Q30 39 26 39 Q23 39 22 34 L18 19 L12 10Z"/>';
+    const legs='<path class="limb" d="M-10 40 Q-15 52 -14 67 L-12 86 Q-12 91 -7 91 Q-3 90 -4 85 L-3 66 L0 47 L3 66 L4 85 Q3 90 7 91 Q12 91 12 86 L14 67 Q15 52 10 40Z"/>';
+    let muscles='';
+    if(back){
+      muscles+=muscle('back','M-14 0 Q-8 -5 0 -3 Q8 -5 14 0 L10 14 L3 20 L0 15 L-3 20 L-10 14Z');
+      muscles+=muscle('back','M-9 20 Q-5 18 0 22 Q5 18 9 20 L7 36 L0 40 L-7 36Z');
+      muscles+=muscle('glute','M-10 39 Q-5 35 0 40 Q5 35 10 39 L8 50 Q0 54 -8 50Z');
+      muscles+=muscle('ham','M-12 52 Q-7 50 -5 55 L-6 78 L-11 83 L-13 67Z M12 52 Q7 50 5 55 L6 78 L11 83 L13 67Z');
+    } else {
+      muscles+=muscle('chest','M-15 2 Q-8 -3 0 3 Q8 -3 15 2 L12 14 Q5 18 0 13 Q-5 18 -12 14Z');
+      muscles+=muscle('abs','M-7 16 L7 16 L6 34 Q0 38 -6 34Z');
+      muscles+=muscle('oblique','M-15 15 L-9 17 L-8 34 L-13 30Z M15 15 L9 17 L8 34 L13 30Z');
+      muscles+=muscle('bi','M-23 12 Q-27 17 -25 26 L-21 29 L-18 17Z M23 12 Q27 17 25 26 L21 29 L18 17Z');
+      muscles+=muscle('tri','M-28 20 L-25 22 L-24 32 L-28 34Z M28 20 L25 22 L24 32 L28 34Z');
+      muscles+=muscle('fore','M-28 31 L-23 32 L-24 38 L-28 38Z M28 31 L23 32 L24 38 L28 38Z');
+      muscles+=muscle('thigh','M-12 49 Q-7 46 -4 53 L-5 74 L-11 78 L-14 64Z M12 49 Q7 46 4 53 L5 74 L11 78 L14 64Z');
+    }
+    return '<g transform="translate('+x+' 0)"><circle class="skin" cx="0" cy="-18" r="8"/>'+arms+torso+legs+muscles+'<path class="detail" d="M0 -9V-5 M0 18V34 M-8 48L-6 65 M8 48L6 65"/></g>';
+  }
+  return '<div class="exercise-art" role="img" aria-label="Stylised anatomical muscle map for '+kind+' exercises"><svg viewBox="0 0 250 142" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="anatomySkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5dbe0"/><stop offset="1" stop-color="#77818d"/></linearGradient></defs><style>.body,.limb{fill:url(#anatomySkin);stroke:#e1e6eb;stroke-width:1.1;stroke-linejoin:round}.skin{fill:#b9c2cb;stroke:#e1e6eb;stroke-width:1}.muscle{fill:#65717e;stroke:#303944;stroke-width:.6;opacity:.92}.muscle.hot{fill:#e5fc79;stroke:#b5d34d}.detail{fill:none;stroke:#596471;stroke-width:.8;opacity:.8}.tag{font:7px system-ui;fill:#a9b0ba;letter-spacing:1px}.focus{font:7px system-ui;fill:#e5fc79;letter-spacing:.7px}</style><path d="M12 119H238" stroke="#48515d" stroke-width="1"/>'+figure(76,false)+figure(174,true)+'<text class="tag" x="76" y="132" text-anchor="middle">FRONT</text><text class="tag" x="174" y="132" text-anchor="middle">BACK</text><text class="focus" x="125" y="10" text-anchor="middle">'+focus+'</text></svg></div>';
 }
