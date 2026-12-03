@@ -44,7 +44,20 @@ function exerciseGuide(name) {
   if (/curl/i.test(name)) return ["Curl variation","Keep the upper arm stable; move through a comfortable range; lower slowly."];
   return ["Controlled strength movement","Set a stable position; brace before each rep; use a controlled range without momentum."];
 }
+const EXERCISE_IMAGES = {
+  "Competition squat": "squat.png",
+  "2-second paused squat": "squat.png",
+  "Competition bench": "bench-press.png",
+  "2-second paused bench": "bench-press.png",
+  "Competition deadlift": "deadlift.png",
+  "Leg extension": "leg-extension.png",
+  "Cable triceps pushdown": "cable-triceps-pushdown.png",
+  "Weighted ab wheel": "weighted-ab-wheel-rollout.png"
+};
 function exerciseVisual(name) {
+ const image=EXERCISE_IMAGES[name];
+ if(image) return '<div class="exercise-art"><img src="./illustrations/'+image+'" alt="Exercise demonstration" loading="lazy" style="display:block;width:100%;height:auto;object-fit:contain"/><small class="art-note">Red: primary · orange: secondary</small></div>';
+
  const n=name.toLowerCase(), group=/squat|split squat|leg press|leg extension/.test(n)?"legs":/hamstring curl/.test(n)?"hamstrings":/deadlift|hip thrust|back extension/.test(n)?"hinge":/bench|dip/.test(n)?"chest":/overhead press|lateral raise/.test(n)?"shoulders":/triceps|pushdown/.test(n)?"triceps":/row|pulldown|pull-up|chin-up|face pull|reverse pec/.test(n)?"back":/curl/.test(n)?"biceps":"core";
  const labels={legs:"QUADRICEPS · GLUTES",hamstrings:"HAMSTRINGS",hinge:"GLUTES · HAMSTRINGS · BACK",chest:"PECTORALS · TRICEPS",shoulders:"DELTOIDS",triceps:"TRICEPS",back:"BACK · BICEPS",biceps:"BICEPS",core:"ABDOMINAL WALL"};
  const front=new Set(({legs:["quads","glutes"],hamstrings:[],hinge:["glutes"],chest:["pecs","triceps"],shoulders:["delts"],triceps:["triceps"],back:["biceps"],biceps:["biceps"],core:["abs","obliques"]})[group]);
