@@ -45,14 +45,12 @@ function exerciseGuide(name) {
   return ["Controlled strength movement","Set a stable position; brace before each rep; use a controlled range without momentum."];
 }
 const EXERCISE_IMAGES = {
-  "Competition squat": "squat.png",
-  "2-second paused squat": "squat.png",
   "Competition bench": "bench-press.png",
   "2-second paused bench": "bench-press.png",
-  "Competition deadlift": "deadlift.png",
-  "Leg extension": "leg-extension.png",
-  "Cable triceps pushdown": "cable-triceps-pushdown.png",
-  "Weighted ab wheel": "weighted-ab-wheel-rollout.png"
+  "Barbell hip thrust": "barbell-hip-thrust.png",
+  "Weighted hanging leg raise": "weighted-hanging-leg-raise.png",
+  "Weighted plank (seconds)": "weighted-plank.png",
+  "Weighted pull-ups": "weighted-pull-ups.png"
 };
 function exerciseVisual(name) {
  const image=EXERCISE_IMAGES[name];
