@@ -8,3 +8,5 @@
 .exercise-cues b{display:block;color:var(--accent);font-size:13px;margin-bottom:4px}
 .exercise-cues p{margin:0}
 @media(max-width:420px){.exercise-guide{grid-template-columns:1fr;gap:8px}.exercise-art svg{max-height:96px}}
+
+.save-illustration{width:100%;margin:-2px 0 12px;background:#191d23;border-color:#68734c;color:#e5fc79;font-weight:650;font-size:13px}.save-illustration:hover{background:#293020}
