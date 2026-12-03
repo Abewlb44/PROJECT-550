@@ -45,6 +45,8 @@ function exerciseGuide(name) {
   return ["Controlled strength movement","Set a stable position; brace before each rep; use a controlled range without momentum."];
 }
 const EXERCISE_IMAGES = {
+  "Competition squat": "Barbell Squat Muscle Activation Comparison.png",
+  "2-second paused squat": "Barbell Squat Muscle Activation Comparison.png",
   "Competition bench": "bench-press.png",
   "2-second paused bench": "bench-press.png",
   "Barbell hip thrust": "barbell-hip-thrust.png",
