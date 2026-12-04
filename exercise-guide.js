@@ -45,6 +45,12 @@ function exerciseGuide(name) {
   return ["Controlled strength movement","Set a stable position; brace before each rep; use a controlled range without momentum."];
 }
 const EXERCISE_IMAGES = {
+  "Cable triceps pushdown": "../cable-triceps-pushdown.png",
+  "Close-grip bench": "../close-grip-bench.png",
+  "Competition deadlift": "../competition-deadlift.png",
+  "Leg extension": "../leg-extension.png",
+  "Paused deadlift": "../paused-deadlift.png",
+  "Weighted ab wheel": "../weighted-ab-wheel.png",
   "Bulgarian split squat": "Bulgarian Split Squat Form Guide.png",
   "Competition squat": "Barbell Squat Muscle Activation Comparison.png",
   "2-second paused squat": "Barbell Squat Muscle Activation Comparison.png",
