@@ -45,6 +45,7 @@ function exerciseGuide(name) {
   return ["Controlled strength movement","Set a stable position; brace before each rep; use a controlled range without momentum."];
 }
 const EXERCISE_IMAGES = {
+  "Bulgarian split squat": "Bulgarian Split Squat Form Guide.png",
   "Competition squat": "Barbell Squat Muscle Activation Comparison.png",
   "2-second paused squat": "Barbell Squat Muscle Activation Comparison.png",
   "Competition bench": "bench-press.png",
