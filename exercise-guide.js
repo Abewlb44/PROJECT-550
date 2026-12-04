@@ -45,6 +45,9 @@ function exerciseGuide(name) {
   return ["Controlled strength movement","Set a stable position; brace before each rep; use a controlled range without momentum."];
 }
 const EXERCISE_IMAGES = {
+  "Overhead press": "../standing-barbell-overhead-press.png",
+  "Incline dumbbell press": "../incline-dumbbell-press.png",
+  "Weighted dips": "../weighted-dips.png",
   "Seated hamstring curl": "../seated-hamstring-curl.png",
   "Lying hamstring curl": "../lying-hamstring-curl.png",
   "Leg press": "../leg-press.png",
