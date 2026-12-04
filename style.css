@@ -73,3 +73,6 @@ main>h1{border-left:3px solid var(--orange);padding-left:12px;letter-spacing:-.7
 .week-chip{border:2px solid #090b0d;box-shadow:0 0 0 1px #41474b,inset 0 1px 0 #ffffff0b,0 3px 8px #0005}.week-chip.selected{border:2px solid #b9f45d;box-shadow:0 0 0 2px #101510,0 4px 12px #0006}.week-grid{gap:11px}
 
 .week-chip .week-prefix{font-size:12px}.week-chip>small.phase-label{font-size:14px;display:flex;align-items:center;gap:4px;white-space:nowrap}.phase-label i{font-style:normal;font-size:15px}@media(max-width:600px){.week-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.week-chip .week-prefix{font-size:10px}.week-chip>small.phase-label{font-size:12px}.phase-label i{font-size:13px}}
+
+/* Keep full phase names visible on narrow screens. */
+@media(max-width:600px){.week-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.week-chip>small.phase-label{display:block;width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35;font-size:clamp(11px,3vw,13px)}.phase-label i{margin-right:3px}}
