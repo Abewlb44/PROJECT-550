@@ -45,6 +45,21 @@ function exerciseGuide(name) {
   return ["Controlled strength movement","Set a stable position; brace before each rep; use a controlled range without momentum."];
 }
 const EXERCISE_IMAGES = {
+  "Seated hamstring curl": "../seated-hamstring-curl.png",
+  "Lying hamstring curl": "../lying-hamstring-curl.png",
+  "Leg press": "../leg-press.png",
+  "Back extensions": "../back-extensions.png",
+  "Chest-supported row": "../chest-supported-row.png",
+  "Lat pulldown": "../lat-pulldown.png",
+  "Weighted chin-ups": "../weighted-chin-ups.png",
+  "Seated cable row": "../seated-cable-row.png",
+  "Cable lateral raises": "../cable-lateral-raises.png",
+  "Dumbbell lateral raises": "../dumbbell-lateral-raises.png",
+  "Face pulls": "../face-pulls.png",
+  "Reverse pec deck": "../reverse-pec-deck.png",
+  "Hammer curls": "../hammer-curls.png",
+  "Overhead triceps extension": "../overhead-triceps-extension.png",
+  "EZ-bar curls": "../ez-bar-curls.png",
   "Cable triceps pushdown": "../cable-triceps-pushdown.png",
   "Close-grip bench": "../close-grip-bench.png",
   "Competition deadlift": "../competition-deadlift.png",
